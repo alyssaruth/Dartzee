@@ -11,7 +11,8 @@ enum class ThemeId {
     Halloween,
     Birthday,
     Pride,
-    Christmas;
+    Christmas,
+    Spongebob;
 
     companion object {
         fun parseFromPreference(preference: String): ThemeId =
