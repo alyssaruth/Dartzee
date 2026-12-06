@@ -1,7 +1,7 @@
 # Dartzee
 
 [![Build Status](https://github.com/alyssaruth/Dartzee/workflows/CI/badge.svg)](https://github.com/alyssaruth/dartzee/actions)
-![Coverage: 93.93%](https://img.shields.io/badge/coverage-93.93%25-brightgreen)
+![Coverage: 93.91%](https://img.shields.io/badge/coverage-93.91%25-brightgreen)
 
 All rights reserved
 
