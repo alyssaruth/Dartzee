@@ -138,7 +138,7 @@ private val ohMy =
     )
 
 private val prideAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
-    GameType.values().flatMap { gameType ->
+    GameType.entries.flatMap { gameType ->
         listOf(
             DartScoreTrigger(gameType, 50) to bingpotAnimation,
             DartScoreTrigger(gameType, 25) to bingpotAnimation,
@@ -154,25 +154,24 @@ private val prideAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
             BustTrigger to bustAnimation,
         )
 
-val Themes.PRIDE: Theme
-    get() =
-        Theme(
-            ThemeId.Pride,
-            "Is there enough rainbow in this theme d'you think?!",
-            PrideColors.red,
-            PrideColors.purple,
-            Color.decode("#FFFFC5"),
-            fontColor = Color.black,
-            lightBackground = PrideColors.pink,
-            dartboardColours = PrideDartboardPainter(),
-            bannerTextRenderer = ::getBannerDetails,
-            menuFontSize = 15f,
-            buttonOverrideColours = buttonOverrideColours,
-            festivalInfo = FestivalInfo(::findPride, "The next parade begins"),
-            customIcons = mapOf("/flags/humanFlag.png" to ::randomHumanFlag),
-            unlockDate = LocalDate.of(2026, Month.JUNE, 1),
-            animations = prideAnimations.toMap(),
-        )
+val PRIDE =
+    Theme(
+        ThemeId.Pride,
+        "Is there enough rainbow in this theme d'you think?!",
+        PrideColors.red,
+        PrideColors.purple,
+        Color.decode("#FFFFC5"),
+        fontColor = Color.black,
+        lightBackground = PrideColors.pink,
+        dartboardColours = PrideDartboardPainter(),
+        bannerTextRenderer = ::getBannerDetails,
+        menuFontSize = 15f,
+        buttonOverrideColours = buttonOverrideColours,
+        festivalInfo = FestivalInfo(::findPride, "The next parade begins"),
+        customIcons = mapOf("/flags/humanFlag.png" to ::randomHumanFlag),
+        unlockDate = LocalDate.of(2026, Month.JUNE, 1),
+        animations = prideAnimations.toMap(),
+    )
 
 private fun findPride(year: Int): Pair<LocalDate, LocalDate> =
     LocalDate.of(year, Month.JUNE, 1) to LocalDate.of(year, Month.JUNE, 30)

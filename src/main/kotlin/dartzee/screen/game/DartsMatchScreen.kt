@@ -132,9 +132,7 @@ abstract class DartsMatchScreen<PlayerState : AbstractPlayerState<PlayerState>>(
         tabbedPane.selectedComponent = tab
     }
 
-    override fun fireAppearancePreferencesChanged() {
-        hmGameIdToTab.values.forEach { it.fireAppearancePreferencesChanged() }
-    }
+    override fun getGamePanels() = hmGameIdToTab.values.toList()
 
     /** ChangeListener */
     override fun stateChanged(e: ChangeEvent) {

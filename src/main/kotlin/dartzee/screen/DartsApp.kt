@@ -66,7 +66,8 @@ class DartsApp(commandBar: CheatBar) :
         slider?.start()
     }
 
-    override fun shouldAnimate() = currentScreen !is MenuScreen
+    override fun shouldAnimate() =
+        currentScreen !is MenuScreen && ScreenCache.getDartsGameScreens().isEmpty()
 
     fun init() {
         setIcon()

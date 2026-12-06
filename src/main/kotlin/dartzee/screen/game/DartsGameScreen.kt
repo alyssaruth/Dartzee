@@ -6,7 +6,6 @@ import dartzee.game.state.IWrappedParticipant
 import dartzee.screen.ScreenCache
 import dartzee.utils.InjectedThings
 import java.awt.Dimension
-import java.awt.Frame
 
 /** DartsGameScreen Simple screen which wraps up a single game panel */
 class DartsGameScreen(game: GameEntity, private val participants: List<IWrappedParticipant>) :
@@ -25,7 +24,7 @@ class DartsGameScreen(game: GameEntity, private val participants: List<IWrappedP
 
         if (InjectedThings.partyMode) {
             size = Dimension(1000, 600)
-            extendedState = Frame.MAXIMIZED_BOTH
+            extendedState = MAXIMIZED_BOTH
         }
     }
 
@@ -47,9 +46,7 @@ class DartsGameScreen(game: GameEntity, private val participants: List<IWrappedP
         gamePanel.startNewGame(participants)
     }
 
-    override fun fireAppearancePreferencesChanged() {
-        gamePanel.fireAppearancePreferencesChanged()
-    }
+    override fun getGamePanels() = listOf(gamePanel)
 
     override fun achievementUnlocked(
         gameId: String,

@@ -90,9 +90,8 @@ class GameplayDartboard(colourWrapper: IDartboardPainter = getColourWrapperFromP
         runOnEventThreadBlocking {
             dartsThrown.add(pt)
             addDartLabel(pt)
+            flasher?.dartThrown(pt)
         }
-
-        flasher?.dartThrown(pt)
 
         listeners.forEach { it.dartThrown(getDartForSegment(pt.segment)) }
     }
@@ -136,5 +135,9 @@ class GameplayDartboard(colourWrapper: IDartboardPainter = getColourWrapperFromP
         }
 
         return false
+    }
+
+    fun cleanup() {
+        flasher?.stop()
     }
 }

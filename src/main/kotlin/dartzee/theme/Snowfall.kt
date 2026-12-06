@@ -41,7 +41,7 @@ class Snowfall(
             }
         }
 
-        val t = Thread(r)
+        val t = Thread(r, "Snowfall")
         t.start()
     }
 

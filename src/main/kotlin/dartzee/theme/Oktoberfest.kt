@@ -18,7 +18,7 @@ private val beerSmashAnimation =
     )
 
 private val oktoberfestAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
-    GameType.values().flatMap { gameType ->
+    GameType.entries.flatMap { gameType ->
         listOf(
             DartScoreTrigger(gameType, 9) to
                 Animation("nine-pints", "/theme/oktoberfest/horrific/pints-of-lager.png"),
@@ -45,23 +45,22 @@ private val oktoberfestDartboardColours =
 
 private val bannerTextRenderer = simpleBannerRenderer(ThemeId.Oktoberfest)
 
-val Themes.OKTOBERFEST: Theme
-    get() =
-        Theme(
-            ThemeId.Oktoberfest,
-            "Time to get the Lederhosen out and crack open some German beer!",
-            Color.decode("#e3570a"),
-            Color.decode("#764d2a"),
-            Color.decode("#fbb40e"),
-            Color.decode("#ffcf60"),
-            linkColour = Color.decode("#880808"),
-            dartboardColours = oktoberfestDartboardColours,
-            bannerTextRenderer = bannerTextRenderer,
-            menuFontSize = 24f,
-            animations = oktoberfestAnimations.toMap(),
-            festivalInfo = FestivalInfo(::findOktoberfest, "Happy hour next begins"),
-            unlockDate = LocalDate.of(2026, Month.SEPTEMBER, 19),
-        )
+val OKTOBERFEST =
+    Theme(
+        ThemeId.Oktoberfest,
+        "Time to get the Lederhosen out and crack open some German beer!",
+        Color.decode("#e3570a"),
+        Color.decode("#764d2a"),
+        Color.decode("#fbb40e"),
+        Color.decode("#ffcf60"),
+        linkColour = Color.decode("#880808"),
+        dartboardColours = oktoberfestDartboardColours,
+        bannerTextRenderer = bannerTextRenderer,
+        menuFontSize = 24f,
+        animations = oktoberfestAnimations.toMap(),
+        festivalInfo = FestivalInfo(::findOktoberfest, "Happy hour next begins"),
+        unlockDate = LocalDate.of(2026, Month.SEPTEMBER, 19),
+    )
 
 private fun findOktoberfest(year: Int): Pair<LocalDate, LocalDate> {
     val germanUnityDay = LocalDate.of(year, Month.OCTOBER, 3)

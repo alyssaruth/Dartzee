@@ -14,7 +14,6 @@ import dartzee.theme.BIRTHDAY
 import dartzee.theme.CHRISTMAS
 import dartzee.theme.DEFAULT_COLOUR_WRAPPER
 import dartzee.theme.IDartboardPainter
-import dartzee.theme.Themes
 import dartzee.throwDartByClick
 import dartzee.utils.InjectedThings
 import io.github.alyssaruth.swingtest.doClick
@@ -135,9 +134,9 @@ class TestGameplayDartboard : AbstractTest() {
     @Test
     @Tag("screenshot")
     fun `Should render birthday candles`() {
-        InjectedThings.theme = Themes.BIRTHDAY
+        InjectedThings.theme = BIRTHDAY
 
-        val dartboard = factoryGameplayDartboard(Themes.BIRTHDAY.dartboardColourWrapper)
+        val dartboard = factoryGameplayDartboard(BIRTHDAY.dartboardColourWrapper)
         dartboard.throwDartByClick(DartboardSegment(SegmentType.INNER_SINGLE, 20))
         dartboard.throwDartByClick(DartboardSegment(SegmentType.DOUBLE, 14))
         dartboard.throwDartByClick(DartboardSegment(SegmentType.INNER_SINGLE, 17))
@@ -164,7 +163,7 @@ class TestGameplayDartboard : AbstractTest() {
 
     @Test
     fun `Should include christmas flasher if theme is set`() {
-        InjectedThings.theme = Themes.CHRISTMAS
+        InjectedThings.theme = CHRISTMAS
         val dartboard = factoryGameplayDartboard()
         dartboard.findChild<JButton>("FlashToggle").shouldNotBeNull()
     }

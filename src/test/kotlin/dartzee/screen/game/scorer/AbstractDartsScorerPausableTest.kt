@@ -10,7 +10,6 @@ import dartzee.screen.game.GamePanelPausable
 import dartzee.screen.game.makeSingleParticipant
 import dartzee.shouldHaveColours
 import dartzee.theme.CHRISTMAS
-import dartzee.theme.Themes
 import dartzee.utils.DartsColour
 import dartzee.utils.InjectedThings
 import dartzee.utils.ResourceCache.ICON_PAUSE
@@ -48,7 +47,7 @@ class AbstractDartsScorerPausableTest : AbstractTest() {
 
     @Test
     fun `Should convert the result based on theme`() {
-        Themes.CHRISTMAS.also { InjectedThings.theme = it }
+        CHRISTMAS.also { InjectedThings.theme = it }
         val scorer = factoryScorer()
         val state = TestPlayerState(insertParticipant(), scoreSoFar = 25)
         scorer.stateChanged(state)

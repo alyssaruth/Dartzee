@@ -46,19 +46,10 @@ fun simpleBannerRenderer(themeId: ThemeId): BannerTextRenderer = { svgBounds, da
     listOf(BannerRenderDetails(themeId.name, (svgBounds.height * 0.8).toInt(), dartboardCenter))
 }
 
-object Themes
-
 fun themeMap() =
-    listOf(
-            Themes.EASTER,
-            Themes.OKTOBERFEST,
-            Themes.HALLOWEEN,
-            Themes.BIRTHDAY,
-            Themes.DARTZEE,
-            Themes.PRIDE,
-            Themes.CHRISTMAS,
-        )
-        .associateBy { it.id }
+    listOf(EASTER, OKTOBERFEST, HALLOWEEN, BIRTHDAY, DARTZEE, PRIDE, CHRISTMAS).associateBy {
+        it.id
+    }
 
 fun themeDescription(id: ThemeId): String {
     val basicInfo = basicDescription(id)

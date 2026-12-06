@@ -29,7 +29,7 @@ private val easterDartboardColours =
 
 private val easterAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
     listOf(PlayerVictory to Animation("thats-all-folks", "/theme/easter/horrific/bugs-bunny.png")) +
-        GameType.values().flatMap { gameType ->
+        GameType.entries.flatMap { gameType ->
             listOf(
                 DartScoreTrigger(gameType, 0) to
                     Animation("egg-crack", "/theme/easter/horrific/egg-crack.png")
@@ -38,24 +38,23 @@ private val easterAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
 
 private val easterBannerRenderer: BannerTextRenderer = ::getBannerDetails
 
-val Themes.EASTER: Theme
-    get() =
-        Theme(
-            ThemeId.Easter,
-            "Bunnies & pastel colours!",
-            Color.decode("#c1f0fb"),
-            Color.decode("#8aadd3"),
-            Color.decode("#e0cdff"),
-            Color.decode("#f9ceee"),
-            linkColour = Color.BLUE,
-            fontColor = Color.DARK_GRAY,
-            dartboardColours = easterDartboardColours,
-            menuFontSize = 20f,
-            animations = easterAnimations.toMap(),
-            bannerTextRenderer = easterBannerRenderer,
-            festivalInfo = FestivalInfo(::findEaster, "Will next pop up"),
-            unlockDate = LocalDate.of(2026, Month.MARCH, 28),
-        )
+val EASTER =
+    Theme(
+        ThemeId.Easter,
+        "Bunnies & pastel colours!",
+        Color.decode("#c1f0fb"),
+        Color.decode("#8aadd3"),
+        Color.decode("#e0cdff"),
+        Color.decode("#f9ceee"),
+        linkColour = Color.BLUE,
+        fontColor = Color.DARK_GRAY,
+        dartboardColours = easterDartboardColours,
+        menuFontSize = 20f,
+        animations = easterAnimations.toMap(),
+        bannerTextRenderer = easterBannerRenderer,
+        festivalInfo = FestivalInfo(::findEaster, "Will next pop up"),
+        unlockDate = LocalDate.of(2026, Month.MARCH, 28),
+    )
 
 private fun getBannerDetails(
     svgBounds: Rectangle,

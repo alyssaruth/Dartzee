@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 class OktoberfestTest : AbstractTest() {
     @Test
     fun `Should find the right dates for Oktoberfest`() {
-        val finder = Themes.OKTOBERFEST.festivalInfo!!.finder
+        val finder = OKTOBERFEST.festivalInfo!!.finder
 
         finder(2026) shouldBe
             (LocalDate.of(2026, Month.SEPTEMBER, 19) to LocalDate.of(2026, Month.OCTOBER, 4))

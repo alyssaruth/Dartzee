@@ -38,7 +38,7 @@ class PopupSlider(
             while (true) {
                 Thread.sleep(1000)
                 val result = Random.nextInt(100)
-                if (result >= 90 && shouldAnimate()) {
+                if (result >= 95 && shouldAnimate()) {
                     animate(SlideMode.entries.random())
                 }
             }

@@ -4,7 +4,6 @@ import dartzee.helper.AbstractTest
 import dartzee.helper.insertParticipant
 import dartzee.helper.insertPlayer
 import dartzee.theme.OKTOBERFEST
-import dartzee.theme.Themes
 import dartzee.utils.InjectedThings
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
@@ -29,7 +28,7 @@ class TestSingleParticipant : AbstractTest() {
 
     @Test
     fun `Should take theming into account for the font`() {
-        InjectedThings.theme = Themes.OKTOBERFEST
+        InjectedThings.theme = OKTOBERFEST
 
         val player = insertPlayer(name = "Alyssa")
         val pt = insertParticipant(playerId = player.rowId)
