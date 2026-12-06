@@ -45,7 +45,7 @@ class ThemeUtilsTest : AbstractTest() {
     @Test
     fun `themedIcon should return default icon if theme is locked`() {
         InjectedThings.now = LocalDate.of(2026, Month.JANUARY, 1)
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
         val expected = ImageIcon(javaClass.getResource("/buttons/playerManagement.png"))
         themedIcon("/buttons/playerManagement.png").shouldMatch(expected)
     }
@@ -53,7 +53,7 @@ class ThemeUtilsTest : AbstractTest() {
     @Test
     fun `themedIcon should return overridden icon if theme exists and is unlocked`() {
         InjectedThings.now = LocalDate.of(2027, Month.JANUARY, 1)
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
         val expected =
             ImageIcon(javaClass.getResource("/theme/halloween/buttons/playerManagement.png"))
         themedIcon("/buttons/playerManagement.png").shouldMatch(expected)
@@ -87,7 +87,7 @@ class ThemeUtilsTest : AbstractTest() {
     @Test
     fun `themedIcon should return default icon if theme path not found (no override exists)`() {
         InjectedThings.now = LocalDate.of(2027, Month.JANUARY, 1)
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
         val expected = ImageIcon(javaClass.getResource("/buttons/calculator.png"))
         themedIcon("/buttons/calculator.png").shouldMatch(expected)
     }
@@ -96,76 +96,74 @@ class ThemeUtilsTest : AbstractTest() {
     fun `getBaseFont should take theme into account`() {
         getBaseFont() shouldBe ResourceCache.BASE_FONT
 
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
 
-        getBaseFont() shouldBe Themes.HALLOWEEN.font
+        getBaseFont() shouldBe HALLOWEEN.font
     }
 
     @Test
     fun `should pick preference theme if set and not in a festival`() {
         preferenceService.save(Preferences.theme, ThemeId.Easter)
-        testPickTheme(LocalDate.of(2026, Month.NOVEMBER, 1)) shouldBe Themes.EASTER
+        testPickTheme(LocalDate.of(2026, Month.NOVEMBER, 1)) shouldBe EASTER
     }
 
     @Test
     fun `should pick festival theme over preference`() {
         preferenceService.save(Preferences.theme, ThemeId.Easter)
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 31)) shouldBe Themes.HALLOWEEN
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 31)) shouldBe HALLOWEEN
     }
 
     @Test
     fun `should pick birthday theme over festival`() {
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 31)) shouldBe Themes.HALLOWEEN
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 31)) shouldBe HALLOWEEN
         InjectedThings.birthdayInfo = BirthdayInfo(listOf("Spooky"), emptyList())
         testPickTheme(LocalDate.of(2026, Month.OCTOBER, 31))?.id shouldBe ThemeId.Birthday
     }
 
     @Test
     fun `should pick halloween theme for relevant dates`() {
-        (24..31).forEach {
-            testPickTheme(LocalDate.of(2026, Month.OCTOBER, it)) shouldBe Themes.HALLOWEEN
-        }
+        (24..31).forEach { testPickTheme(LocalDate.of(2026, Month.OCTOBER, it)) shouldBe HALLOWEEN }
 
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 23)) shouldBe Themes.DARTZEE
-        testPickTheme(LocalDate.of(2026, Month.NOVEMBER, 1)) shouldBe Themes.DARTZEE
-        testPickTheme(LocalDate.of(2026, Month.NOVEMBER, 28)) shouldBe Themes.DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 23)) shouldBe DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.NOVEMBER, 1)) shouldBe DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.NOVEMBER, 28)) shouldBe DARTZEE
     }
 
     @Test
     fun `Should pick easter for the relevant dates`() {
-        testPickTheme(LocalDate.of(2026, Month.MARCH, 27)) shouldBe Themes.DARTZEE
-        testPickTheme(LocalDate.of(2026, Month.MARCH, 28)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.MARCH, 29)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.MARCH, 30)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.MARCH, 31)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.APRIL, 1)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.APRIL, 2)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.APRIL, 3)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.APRIL, 4)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.APRIL, 5)) shouldBe Themes.EASTER
-        testPickTheme(LocalDate.of(2026, Month.APRIL, 6)) shouldBe Themes.DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.MARCH, 27)) shouldBe DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.MARCH, 28)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.MARCH, 29)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.MARCH, 30)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.MARCH, 31)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.APRIL, 1)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.APRIL, 2)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.APRIL, 3)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.APRIL, 4)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.APRIL, 5)) shouldBe EASTER
+        testPickTheme(LocalDate.of(2026, Month.APRIL, 6)) shouldBe DARTZEE
     }
 
     @Test
     fun `Should pick oktoberfest for the relevant dates`() {
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 18)) shouldBe Themes.DARTZEE
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 19)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 20)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 21)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 22)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 23)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 24)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 25)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 26)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 27)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 28)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 29)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 30)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 1)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 2)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 3)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 4)) shouldBe Themes.OKTOBERFEST
-        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 5)) shouldBe Themes.DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 18)) shouldBe DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 19)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 20)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 21)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 22)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 23)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 24)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 25)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 26)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 27)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 28)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 29)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.SEPTEMBER, 30)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 1)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 2)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 3)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 4)) shouldBe OKTOBERFEST
+        testPickTheme(LocalDate.of(2026, Month.OCTOBER, 5)) shouldBe DARTZEE
     }
 
     @Test
@@ -202,10 +200,10 @@ class ThemeUtilsTest : AbstractTest() {
 
     @Test
     fun `Should pick Pride in June`() {
-        testPickTheme(LocalDate.of(2026, Month.MAY, 31)) shouldBe Themes.DARTZEE
-        testPickTheme(LocalDate.of(2026, Month.JUNE, 1)) shouldBe Themes.PRIDE
-        testPickTheme(LocalDate.of(2026, Month.JUNE, 30)) shouldBe Themes.PRIDE
-        testPickTheme(LocalDate.of(2026, Month.JULY, 1)) shouldBe Themes.DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.MAY, 31)) shouldBe DARTZEE
+        testPickTheme(LocalDate.of(2026, Month.JUNE, 1)) shouldBe PRIDE
+        testPickTheme(LocalDate.of(2026, Month.JUNE, 30)) shouldBe PRIDE
+        testPickTheme(LocalDate.of(2026, Month.JULY, 1)) shouldBe DARTZEE
     }
 
     @Test
@@ -220,8 +218,7 @@ class ThemeUtilsTest : AbstractTest() {
         insertPlayer(name = "Leah", dateOfBirth = Timestamp.valueOf("1993-06-03 00:00:00"))
 
         val description = themeDescription(ThemeId.Birthday)
-        description shouldBe
-            "${Themes.BIRTHDAY.description}\n\nNext celebrated on 3 Jun 2026 for Leah!"
+        description shouldBe "${BIRTHDAY.description}\n\nNext celebrated on 3 Jun 2026 for Leah!"
     }
 
     @Test
@@ -237,7 +234,7 @@ class ThemeUtilsTest : AbstractTest() {
         InjectedThings.now = LocalDate.of(2027, Month.JANUARY, 1)
 
         val description = themeDescription(ThemeId.Easter)
-        description shouldBe "${Themes.EASTER.description}\n\nWill next pop up on 20 Mar 2027."
+        description shouldBe "${EASTER.description}\n\nWill next pop up on 20 Mar 2027."
     }
 
     @Test
@@ -245,8 +242,7 @@ class ThemeUtilsTest : AbstractTest() {
         InjectedThings.now = LocalDate.of(2026, Month.MARCH, 29)
 
         val description = themeDescription(ThemeId.Easter)
-        description shouldBe
-            "${Themes.EASTER.description}\n\nCurrently active - will end on 5 Apr 2026."
+        description shouldBe "${EASTER.description}\n\nCurrently active - will end on 5 Apr 2026."
     }
 
     private fun testPickTheme(now: LocalDate): Theme? {

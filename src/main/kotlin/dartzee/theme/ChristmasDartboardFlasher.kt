@@ -44,6 +44,7 @@ class ChristmasDartboardFlasher(
     private val electricitySound = clipForResource("/theme/christmas/electricity.wav")
     private var g: Graphics2D? = null
     private val clickTimes = mutableListOf<Long>()
+    private var stopped = false
 
     init {
         toggleButton.name = "FlashToggle"
@@ -90,14 +91,18 @@ class ChristmasDartboardFlasher(
 
     fun startFlashing() {
         val r = Runnable {
-            while (true) {
+            while (!stopped) {
                 Thread.sleep(100)
                 SwingUtilities.invokeAndWait { flashDartboard() }
             }
         }
 
-        val t = Thread(r)
+        val t = Thread(r, "DartboardFlasher-" + dartboard.hashCode())
         t.start()
+    }
+
+    fun stop() {
+        stopped = true
     }
 
     fun dartThrown(pt: ComputedPoint) {
@@ -178,8 +183,7 @@ class ChristmasDartboardFlasher(
 
         val litNumbers = (1..20).filter { isNumberLit(it, mode, step) }
         val wrapper =
-            ChristmasDartboardPainter(litNumbers = litNumbers)
-                .withFont(Themes.CHRISTMAS.dartboardFont!!)
+            ChristmasDartboardPainter(litNumbers = litNumbers).withFont(CHRISTMAS.dartboardFont)
         val overrides =
             getAllNonMissSegments()
                 .filter { it.score == 25 || it.getMultiplier() > 1 }

@@ -71,12 +71,12 @@ class ThemeSelectorTest : AbstractTest() {
 
         // Next -> Halloween
         selector.nextButton().doClick()
-        selector.getChild<ThemePanel>().theme shouldBe Themes.HALLOWEEN
-        selector.background shouldBe Themes.HALLOWEEN.background
+        selector.getChild<ThemePanel>().theme shouldBe HALLOWEEN
+        selector.background shouldBe HALLOWEEN.background
 
         val halloweenArrow =
             ImageIcon(javaClass.getResource("/theme/halloween/buttons/rightArrow.png"))
-        selector.nextButton().background shouldBe Themes.HALLOWEEN.primary
+        selector.nextButton().background shouldBe HALLOWEEN.primary
         selector.nextButton().icon.shouldMatch(halloweenArrow)
 
         // Previous -> None
@@ -97,7 +97,7 @@ class ThemeSelectorTest : AbstractTest() {
 
         val selector = ThemeSelector(themeIds)
         selector.nextButton().doClick()
-        selector.getChild<ThemePanel>().theme shouldBe Themes.HALLOWEEN
+        selector.getChild<ThemePanel>().theme shouldBe HALLOWEEN
 
         selector.background shouldBe Color.DARK_GRAY
         (selector.border as TitledBorder).titleColor shouldBe Color.LIGHT_GRAY

@@ -62,7 +62,7 @@ class ThemeTest : AbstractTest() {
 
     @Test
     fun `Should load dartboard font`() {
-        Themes.OKTOBERFEST.dartboardColourWrapper!!.font shouldBe
+        OKTOBERFEST.dartboardColourWrapper!!.font shouldBe
             fontForResource("/theme/oktoberfest/dartboard.ttf")
     }
 
@@ -70,12 +70,12 @@ class ThemeTest : AbstractTest() {
     fun `Should return an imageIcon if an icon resource is found`() {
         val expected =
             ImageIcon(javaClass.getResource("/theme/halloween/buttons/playerManagement.png"))
-        Themes.HALLOWEEN.icon("/buttons/playerManagement.png")!!.shouldMatch(expected)
+        HALLOWEEN.icon("/buttons/playerManagement.png")!!.shouldMatch(expected)
     }
 
     @Test
     fun `Should return null if no resource is found`() {
-        Themes.HALLOWEEN.icon("/buttons/blah.png") shouldBe null
+        HALLOWEEN.icon("/buttons/blah.png") shouldBe null
     }
 
     @Test

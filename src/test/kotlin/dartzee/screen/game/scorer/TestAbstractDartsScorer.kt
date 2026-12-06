@@ -14,7 +14,6 @@ import dartzee.screen.game.makeSingleParticipant
 import dartzee.screen.game.makeTeam
 import dartzee.shouldHaveColours
 import dartzee.theme.CHRISTMAS
-import dartzee.theme.Themes
 import dartzee.utils.DartsColour
 import dartzee.utils.InjectedThings
 import io.kotest.matchers.collections.shouldContainExactly
@@ -59,7 +58,7 @@ class TestAbstractDartsScorer : AbstractTest() {
 
     @Test
     fun `Should convert score according to theme`() {
-        InjectedThings.theme = Themes.CHRISTMAS
+        InjectedThings.theme = CHRISTMAS
         val state = TestPlayerState(insertParticipant(finishingPosition = 3), scoreSoFar = 30)
 
         val scorer = TestDartsScorer()

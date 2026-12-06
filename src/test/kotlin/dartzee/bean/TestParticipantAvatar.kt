@@ -7,7 +7,6 @@ import dartzee.helper.insertPlayer
 import dartzee.helper.insertPlayerImage
 import dartzee.screen.game.makeTeam
 import dartzee.theme.HALLOWEEN
-import dartzee.theme.Themes
 import dartzee.utils.InjectedThings
 import io.github.alyssaruth.swingtest.shouldMatchImage
 import org.junit.jupiter.api.Tag
@@ -55,7 +54,7 @@ class TestParticipantAvatar : AbstractTest() {
         avatar.setSelected(selected = false, 1, gameFinished = false)
         avatar.shouldMatchImage("single-unselected")
 
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
         avatar.setSelected(selected = true, 1, gameFinished = false)
         avatar.shouldMatchImage("single-selected-themed")
     }

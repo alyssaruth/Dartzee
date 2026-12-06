@@ -62,28 +62,27 @@ private fun getBannerDetails(
     return listOf(topBanner, bottomBanner)
 }
 
-val Themes.CHRISTMAS: Theme
-    get() =
-        Theme(
-            ThemeId.Christmas,
-            "Ho ho ho!",
-            Color.decode("#3b3101"),
-            Color.decode("#73020c"),
-            christmasBackground,
-            Color.decode("#385025"),
-            linkColour = gold,
-            fontColor = Color.WHITE,
-            dartboardColours = ChristmasDartboardPainter(),
-            menuFontSize = 24f,
-            animations = animations.toMap(),
-            bannerTextRenderer = ::getBannerDetails,
-            festivalInfo = FestivalInfo(::findChristmas, "Santa's next visit will be "),
-            unlockDate = LocalDate.of(2026, Month.DECEMBER, 1),
-            menuAnimation = Snowfall(),
-            resultConverter = { toRomanNumerals(it) + " " },
-            dartboardFlasher = true,
-            slideImage = "/theme/christmas/horrific/marta.png",
-        )
+val CHRISTMAS: Theme =
+    Theme(
+        ThemeId.Christmas,
+        "Ho ho ho!",
+        Color.decode("#3b3101"),
+        Color.decode("#73020c"),
+        christmasBackground,
+        Color.decode("#385025"),
+        linkColour = gold,
+        fontColor = Color.WHITE,
+        dartboardColours = ChristmasDartboardPainter(),
+        menuFontSize = 24f,
+        animations = animations.toMap(),
+        bannerTextRenderer = ::getBannerDetails,
+        festivalInfo = FestivalInfo(::findChristmas, "Santa's next visit will be "),
+        unlockDate = LocalDate.of(2026, Month.DECEMBER, 1),
+        menuAnimation = Snowfall(),
+        resultConverter = { toRomanNumerals(it) + " " },
+        dartboardFlasher = true,
+        slideImage = "/theme/christmas/horrific/marta.png",
+    )
 
 private fun findChristmas(year: Int) =
     LocalDate.of(year, Month.DECEMBER, 1) to LocalDate.of(year, Month.DECEMBER, 26)

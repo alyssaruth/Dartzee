@@ -2,7 +2,6 @@ package dartzee.core.bean
 
 import dartzee.helper.AbstractTest
 import dartzee.theme.HALLOWEEN
-import dartzee.theme.Themes
 import dartzee.utils.InjectedThings
 import io.github.alyssaruth.swingtest.doClick
 import io.github.alyssaruth.swingtest.doHover
@@ -25,9 +24,9 @@ class TestLinkLabel : AbstractTest() {
 
     @Test
     fun `Should take theme into account`() {
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
         val label = LinkLabel("https://foo.bar") {}
-        label.foreground shouldBe Themes.HALLOWEEN.linkColour
+        label.foreground shouldBe HALLOWEEN.linkColour
     }
 
     @Test

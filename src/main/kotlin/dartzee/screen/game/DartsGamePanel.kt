@@ -637,6 +637,10 @@ abstract class DartsGamePanel<
         btnReset.isVisible = false
     }
 
+    fun cleanup() {
+        dartboard.cleanup()
+    }
+
     internal inner class DelayedOpponentTurn : Runnable {
         override fun run() {
             Thread.sleep(slider.value.toLong())

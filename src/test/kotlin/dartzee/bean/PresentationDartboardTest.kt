@@ -19,7 +19,6 @@ import dartzee.theme.HALLOWEEN
 import dartzee.theme.OKTOBERFEST
 import dartzee.theme.PRIDE
 import dartzee.theme.Theme
-import dartzee.theme.Themes
 import dartzee.theme.WIREFRAME_COLOUR_WRAPPER
 import dartzee.utils.DartsColour
 import dartzee.utils.InjectedThings
@@ -81,43 +80,43 @@ class PresentationDartboardTest : AbstractTest() {
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - halloween`() {
-        snapshotTheme(Themes.HALLOWEEN)
+        snapshotTheme(HALLOWEEN)
     }
 
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - easter`() {
-        snapshotTheme(Themes.EASTER)
+        snapshotTheme(EASTER)
     }
 
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - oktoberfest`() {
-        snapshotTheme(Themes.OKTOBERFEST)
+        snapshotTheme(OKTOBERFEST)
     }
 
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - birthday`() {
-        snapshotTheme(Themes.BIRTHDAY)
+        snapshotTheme(BIRTHDAY)
     }
 
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - pride`() {
-        snapshotTheme(Themes.PRIDE)
+        snapshotTheme(PRIDE)
     }
 
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - christmas`() {
-        snapshotTheme(Themes.CHRISTMAS)
+        snapshotTheme(CHRISTMAS)
     }
 
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - dartzee banner`() {
-        InjectedThings.theme = Themes.DARTZEE
+        InjectedThings.theme = DARTZEE
 
         val bannerDartboard =
             PresentationDartboard(renderScoreLabels = true, renderThemeBanner = true)
@@ -128,7 +127,7 @@ class PresentationDartboardTest : AbstractTest() {
     @Test
     @Tag("screenshot")
     fun `Should match snapshot - birthday with names`() {
-        InjectedThings.theme = Themes.BIRTHDAY
+        InjectedThings.theme = BIRTHDAY
         InjectedThings.birthdayInfo = BirthdayInfo(listOf("Alyssa"), listOf())
 
         val bannerDartboard =
@@ -151,7 +150,7 @@ class PresentationDartboardTest : AbstractTest() {
         dartboard.setBounds(0, 0, 500, 500)
         dartboard.shouldMatchImage(theme.name.lowercase())
 
-        if (theme.banner != null) {
+        if (theme.getBanner() != null) {
             val bannerDartboard =
                 PresentationDartboard(renderScoreLabels = true, renderThemeBanner = true)
             bannerDartboard.setBounds(0, 0, 500, 500)

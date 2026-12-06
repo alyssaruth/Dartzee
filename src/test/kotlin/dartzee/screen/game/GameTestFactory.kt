@@ -163,5 +163,5 @@ class FakeDartsScreen : AbstractDartsGameScreen() {
         this.attainedValue = achievement.attainedValue
     }
 
-    override fun fireAppearancePreferencesChanged() {}
+    override fun getGamePanels(): List<DartsGamePanel<*, *>> = emptyList()
 }

@@ -2,6 +2,7 @@ package dartzee.bean
 
 import com.github.weisj.jsvg.view.ViewBox
 import dartzee.logging.CODE_SLOW_DARTBOARD_RENDER
+import dartzee.logging.CODE_SWING_ERROR
 import dartzee.logging.KEY_DURATION
 import dartzee.`object`.ComputedPoint
 import dartzee.`object`.DartboardSegment
@@ -120,8 +121,20 @@ open class PresentationDartboard(
     }
 
     fun colorAt(pt: Point): Color? {
-        val rgb = lastPaintImage?.getRGB(pt.x, pt.y)
-        return rgb?.let { Color(rgb, true) }
+        try {
+            val rgb = lastPaintImage?.getRGB(pt.x, pt.y)
+            return rgb?.let { Color(rgb, true) }
+        } catch (_: ArrayIndexOutOfBoundsException) {
+            return null
+        } catch (ex: Exception) {
+            logger.error(
+                CODE_SWING_ERROR,
+                "Caught exception getting rgb for dartboard[$width, $height] at point $pt",
+                ex,
+            )
+
+            return null
+        }
     }
 
     override fun paintComponent(g: Graphics) {
@@ -160,7 +173,7 @@ open class PresentationDartboard(
 
     private fun renderBanner(g: Graphics2D) {
         val theme = InjectedThings.theme ?: return
-        val svg = theme.banner ?: return
+        val svg = theme.getBanner() ?: return
         val renderer = theme.bannerTextRenderer ?: return
 
         val boxWidth = getWidth().toFloat() * theme.svgWidthScaleFactor

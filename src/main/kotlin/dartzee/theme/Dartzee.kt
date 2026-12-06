@@ -13,19 +13,18 @@ private val bannerTextRenderer: BannerTextRenderer = { svgBounds, dartboardCente
     )
 }
 
-val Themes.DARTZEE: Theme
-    get() =
-        Theme(
-            ThemeId.Dartzee,
-            "The default Dartzee theme. Chalk on a blackboard - like being in a real-life pub.",
-            Color.decode("#1e6239"),
-            Color.decode("#31343a"),
-            Color.decode("#63492b"),
-            fontColor = Color.white,
-            lightBackground = Color.decode("#1e6239"),
-            dartboardColours = null,
-            bannerTextRenderer = bannerTextRenderer,
-            svgWidthScaleFactor = 0.8f,
-            menuFontSize = 20f,
-            linkColour = Color.decode("#90D5FF"),
-        )
+val DARTZEE =
+    Theme(
+        ThemeId.Dartzee,
+        "The default Dartzee theme. Chalk on a blackboard - like being in a real-life pub.",
+        Color.decode("#1e6239"),
+        Color.decode("#31343a"),
+        Color.decode("#63492b"),
+        fontColor = Color.white,
+        lightBackground = Color.decode("#1e6239"),
+        dartboardColours = null,
+        bannerTextRenderer = bannerTextRenderer,
+        svgWidthScaleFactor = 0.8f,
+        menuFontSize = 20f,
+        linkColour = Color.decode("#90D5FF"),
+    )

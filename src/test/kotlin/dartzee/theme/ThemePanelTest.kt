@@ -38,14 +38,14 @@ class ThemePanelTest : AbstractTest() {
         InjectedThings.now = LocalDate.of(2026, Month.DECEMBER, 3)
 
         val panel = ThemePanel(ThemeId.Halloween)
-        panel.background shouldBe Themes.HALLOWEEN.background
+        panel.background shouldBe HALLOWEEN.background
 
         panel.nameLabel().text shouldBe "5. Halloween"
-        panel.nameLabel().font shouldBe Themes.HALLOWEEN.font!!.deriveFont(30f)
-        panel.nameLabel().foreground shouldBe Themes.HALLOWEEN.fontColor
+        panel.nameLabel().font shouldBe HALLOWEEN.font.deriveFont(30f)
+        panel.nameLabel().foreground shouldBe HALLOWEEN.fontColor
 
-        panel.descriptionLabel().text shouldContain Themes.HALLOWEEN.description
-        panel.descriptionLabel().foreground shouldBe Themes.HALLOWEEN.fontColor
+        panel.descriptionLabel().text shouldContain HALLOWEEN.description
+        panel.descriptionLabel().foreground shouldBe HALLOWEEN.fontColor
 
         panel.leftIcon().shouldMatch("/theme/halloween/buttons/playerManagement.png")
         panel.rightIcon().shouldMatch("/theme/halloween/buttons/newGame.png")

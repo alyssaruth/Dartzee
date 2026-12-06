@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 class EasterTest : AbstractTest() {
     @Test
     fun `Should find the right date for easter sunday`() {
-        val finder = Themes.EASTER.festivalInfo!!.finder
+        val finder = EASTER.festivalInfo!!.finder
 
         finder(2027) shouldBe
             (LocalDate.of(2027, Month.MARCH, 20) to LocalDate.of(2027, Month.MARCH, 28))

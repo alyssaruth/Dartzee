@@ -23,7 +23,6 @@ import dartzee.screen.game.dartzee.DartzeeRuleTile
 import dartzee.screen.game.dartzee.IDartzeeCarouselListener
 import dartzee.theme.PRIDE
 import dartzee.theme.PrideColors
-import dartzee.theme.Themes
 import dartzee.utils.InjectedThings
 import dartzee.utils.getAllNonMissSegments
 import io.github.alyssaruth.swingtest.makeMouseEvent
@@ -367,7 +366,7 @@ class DartzeeRuleCarouselTest : AbstractTest() {
 
     @Test
     fun `Should apply pride colours to pending rule tiles`() {
-        InjectedThings.theme = Themes.PRIDE
+        InjectedThings.theme = PRIDE
 
         val carousel = makeCarousel()
         carousel.update(emptyList(), emptyList(), 20)

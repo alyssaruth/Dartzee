@@ -4,17 +4,15 @@ import dartzee.achievements.AbstractAchievement
 import dartzee.screen.FocusableWindow
 import dartzee.screen.ScreenCache
 import dartzee.utils.InjectedThings
-import java.awt.Frame
 import java.awt.event.WindowEvent
 import java.awt.event.WindowListener
-import javax.swing.WindowConstants
 
 abstract class AbstractDartsGameScreen : FocusableWindow(), WindowListener {
     var haveLostFocus = false
     protected var shouldPack = !InjectedThings.partyMode
 
     init {
-        defaultCloseOperation = WindowConstants.DISPOSE_ON_CLOSE
+        defaultCloseOperation = DISPOSE_ON_CLOSE
         addWindowListener(this)
     }
 
@@ -25,12 +23,16 @@ abstract class AbstractDartsGameScreen : FocusableWindow(), WindowListener {
         achievement: AbstractAchievement,
     )
 
-    abstract fun fireAppearancePreferencesChanged()
+    fun fireAppearancePreferencesChanged() {
+        getGamePanels().forEach { it.fireAppearancePreferencesChanged() }
+    }
+
+    abstract fun getGamePanels(): List<DartsGamePanel<*, *>>
 
     /** Hook for when a GameId has been clicked and the screen is already visible. */
     open fun displayGame(gameId: String) {
         toFront()
-        state = Frame.NORMAL
+        state = NORMAL
     }
 
     open fun startNextGameIfNecessary() {
@@ -46,6 +48,8 @@ abstract class AbstractDartsGameScreen : FocusableWindow(), WindowListener {
     /** WindowListener */
     override fun windowClosed(arg0: WindowEvent) {
         ScreenCache.removeDartsGameScreen(this)
+
+        getGamePanels().forEach { it.cleanup() }
     }
 
     override fun windowDeactivated(arg0: WindowEvent) {

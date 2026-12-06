@@ -52,23 +52,22 @@ private fun partyPopperAnimation(age: Int) =
         }
     )
 
-val Themes.BIRTHDAY: Theme
-    get() =
-        Theme(
-            ThemeId.Birthday,
-            "Celebrate with cake, balloons and confetti",
-            Color.decode("#057684"),
-            Color.decode("#6bbabe"),
-            Color.decode("#a1cc9e"),
-            menuFontSize = 26f,
-            lightBackground = Color.decode("#FDFBD4"),
-            dartboardColours = dartboardColours,
-            bannerTextRenderer = ::getBannerDetails,
-            dartFactory = ::dartFactory,
-        )
+val BIRTHDAY =
+    Theme(
+        ThemeId.Birthday,
+        "Celebrate with cake, balloons and confetti",
+        Color.decode("#057684"),
+        Color.decode("#6bbabe"),
+        Color.decode("#a1cc9e"),
+        menuFontSize = 26f,
+        lightBackground = Color.decode("#FDFBD4"),
+        dartboardColours = dartboardColours,
+        bannerTextRenderer = ::getBannerDetails,
+        dartFactory = ::dartFactory,
+    )
 
 private val birthdayAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
-    GameType.values().flatMap { gameType ->
+    GameType.entries.flatMap { gameType ->
         listOf(
             DartScoreTrigger(gameType, 0) to
                 CompositeAnimation(
@@ -83,11 +82,11 @@ fun makeBirthdayTheme(): Theme {
     val ages = InjectedThings.birthdayInfo?.ages?.distinct().orEmpty()
 
     val animations = birthdayAnimations + ages.flatMap(::animationsForAge)
-    return Themes.BIRTHDAY.copy(animations = animations.toMap())
+    return BIRTHDAY.copy(animations = animations.toMap())
 }
 
 private fun animationsForAge(age: Int) =
-    GameType.values().flatMap { gameType ->
+    GameType.entries.flatMap { gameType ->
         listOf(
             DartScoreTrigger(gameType, age) to partyPopperAnimation(age),
             TotalScoreTrigger(gameType, age) to partyPopperAnimation(age),

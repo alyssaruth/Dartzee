@@ -14,7 +14,7 @@ private val witchAnimation =
     CompositeAnimation((1..3).map { Animation("witch$it", "/theme/halloween/horrific/witch.png") })
 
 private val halloweenAnimations: List<Pair<IAnimationTrigger, IAnimation>> =
-    GameType.values().flatMap { gameType ->
+    GameType.entries.flatMap { gameType ->
         listOf(
             DartScoreTrigger(gameType, 0) to witchAnimation,
             DartScoreTrigger(gameType, 50) to
@@ -43,23 +43,22 @@ private val halloweenDartboardColours =
 
 private val bannerTextRenderer = simpleBannerRenderer(ThemeId.Halloween)
 
-val Themes.HALLOWEEN: Theme
-    get() =
-        Theme(
-            ThemeId.Halloween,
-            "Zombies, eyeballs and witches have come to terrorise the app!",
-            lightOrange,
-            orange,
-            Color.decode("#32172a"),
-            lightBackground = Color.decode("#DAB1DA"),
-            linkColour = Color.decode("#009900"),
-            fontColor = bloodRed,
-            dartboardColours = halloweenDartboardColours,
-            bannerTextRenderer = bannerTextRenderer,
-            animations = halloweenAnimations.toMap(),
-            festivalInfo = FestivalInfo(::findHalloween, "Next haunting will start"),
-            unlockDate = LocalDate.of(2026, Month.OCTOBER, 24),
-        )
+val HALLOWEEN =
+    Theme(
+        ThemeId.Halloween,
+        "Zombies, eyeballs and witches have come to terrorise the app!",
+        lightOrange,
+        orange,
+        Color.decode("#32172a"),
+        lightBackground = Color.decode("#DAB1DA"),
+        linkColour = Color.decode("#009900"),
+        fontColor = bloodRed,
+        dartboardColours = halloweenDartboardColours,
+        bannerTextRenderer = bannerTextRenderer,
+        animations = halloweenAnimations.toMap(),
+        festivalInfo = FestivalInfo(::findHalloween, "Next haunting will start"),
+        unlockDate = LocalDate.of(2026, Month.OCTOBER, 24),
+    )
 
 private fun findHalloween(year: Int): Pair<LocalDate, LocalDate> =
     LocalDate.of(year, Month.OCTOBER, 24) to LocalDate.of(year, Month.OCTOBER, 31)

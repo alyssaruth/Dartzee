@@ -2,7 +2,6 @@ package dartzee.screen.animation
 
 import dartzee.helper.AbstractTest
 import dartzee.theme.CHRISTMAS
-import dartzee.theme.Themes
 import dartzee.utils.InjectedThings
 import io.github.alyssaruth.swingtest.shouldMatch
 import java.time.LocalDate
@@ -20,7 +19,7 @@ class AnimationTest : AbstractTest() {
 
         makeAnimation().img!!.shouldMatch(default)
 
-        InjectedThings.theme = Themes.CHRISTMAS
+        InjectedThings.theme = CHRISTMAS
         makeAnimation().img!!.shouldMatch(christmas)
     }
 }

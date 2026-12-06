@@ -8,7 +8,6 @@ import dartzee.helper.insertPlayer
 import dartzee.helper.insertPlayerImage
 import dartzee.helper.makeDartsModel
 import dartzee.theme.HALLOWEEN
-import dartzee.theme.Themes
 import dartzee.utils.InjectedThings
 import io.github.alyssaruth.swingtest.shouldMatch
 import io.kotest.matchers.collections.shouldContainExactly
@@ -50,7 +49,7 @@ class TestPlayerEntity : AbstractEntityTest<PlayerEntity>() {
     @Test
     fun `Should return themed icon`() {
         InjectedThings.now = LocalDate.of(2027, Month.JANUARY, 1)
-        InjectedThings.theme = Themes.HALLOWEEN
+        InjectedThings.theme = HALLOWEEN
         val expected =
             ImageIcon(PlayerEntity::class.java.getResource("/theme/halloween/flags/humanFlag.png"))
 
