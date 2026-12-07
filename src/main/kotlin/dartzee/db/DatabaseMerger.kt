@@ -4,6 +4,7 @@ import dartzee.achievements.getAchievementForType
 import dartzee.achievements.runConversionsWithProgressBar
 import dartzee.logging.CODE_MERGE_STARTED
 import dartzee.logging.CODE_MERGING_ENTITY
+import dartzee.logging.CODE_REVERT_TO_PUSH
 import dartzee.logging.KEY_ROW_COUNT
 import dartzee.logging.KEY_TABLE_NAME
 import dartzee.screen.sync.SyncProgressDialog
@@ -22,7 +23,21 @@ class DatabaseMerger(
         SyncProgressDialog.progressToStage(SyncStage.MERGE_LOCAL_CHANGES)
 
         val lastLocalSync = SyncAuditEntity.getLastSyncData(localDatabase)?.lastSynced
-        logger.info(CODE_MERGE_STARTED, "Starting merge - last local sync $lastLocalSync")
+        val lastRemoteSync = SyncAuditEntity.getLastSyncData(remoteDatabase)?.lastSynced
+
+        if (lastLocalSync != null && lastLocalSync == lastRemoteSync) {
+            logger.info(
+                CODE_REVERT_TO_PUSH,
+                "Local and remote both have sync date of $lastLocalSync. Reverting to push.",
+            )
+            SyncAuditEntity.insertSyncAudit(localDatabase, remoteName)
+            return localDatabase
+        }
+
+        logger.info(
+            CODE_MERGE_STARTED,
+            "Starting merge - last local sync $lastLocalSync, last remote sync $lastRemoteSync",
+        )
         DartsDatabaseUtil.getSyncEntities(localDatabase).forEach { dao ->
             syncRowsFromTable(dao, lastLocalSync)
         }

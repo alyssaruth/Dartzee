@@ -5,6 +5,7 @@ import dartzee.ai.DartsAiModel
 import dartzee.core.util.DateStatics
 import dartzee.core.util.FileUtil
 import dartzee.core.util.getSqlDateNow
+import dartzee.core.util.getSqlString
 import dartzee.dartzee.DartzeeRuleCalculationResult
 import dartzee.db.AchievementEntity
 import dartzee.db.DartEntity
@@ -19,6 +20,7 @@ import dartzee.db.GameEntity
 import dartzee.db.ParticipantEntity
 import dartzee.db.PlayerEntity
 import dartzee.db.PlayerImageEntity
+import dartzee.db.SyncAuditEntity
 import dartzee.db.TeamEntity
 import dartzee.db.X01FinishEntity
 import dartzee.game.FinishType
@@ -577,6 +579,18 @@ fun usingInMemoryDatabase(
         db.getDirectory().deleteRecursively()
         db.closeConnectionsAndDrop()
     }
+}
+
+fun setLastSyncedToSameTimestamp(localDb: Database, remoteDb: Database): Timestamp {
+    SyncAuditEntity.insertSyncAudit(localDb, "Goomba")
+    SyncAuditEntity.insertSyncAudit(remoteDb, "Goomba")
+
+    val time = Timestamp(500)
+    val sql = "UPDATE SyncAudit SET DtLastUpdate = ${time.getSqlString()}"
+    localDb.executeUpdate(sql)
+    remoteDb.executeUpdate(sql)
+
+    return time
 }
 
 fun Database.closeConnectionsAndDrop() {

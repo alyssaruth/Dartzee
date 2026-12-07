@@ -13,9 +13,12 @@ import dartzee.helper.insertDart
 import dartzee.helper.insertGame
 import dartzee.helper.insertParticipant
 import dartzee.helper.insertPlayer
+import dartzee.helper.setLastSyncedToSameTimestamp
 import dartzee.helper.usingInMemoryDatabase
+import dartzee.logging.CODE_REVERT_TO_PUSH
 import dartzee.utils.Database
 import dartzee.utils.InjectedThings.mainDatabase
+import io.kotest.matchers.date.shouldBeAfter
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
@@ -23,7 +26,23 @@ import io.kotest.matchers.shouldNotBe
 import java.sql.Timestamp
 import org.junit.jupiter.api.Test
 
-class TestDatabaseMerger : AbstractTest() {
+class DatabaseMergerTest : AbstractTest() {
+    @Test
+    fun `Should bypass and just update SyncAudit if remote and local have same last sync date`() {
+        usingInMemoryDatabase(withSchema = true) { remoteDatabase ->
+            val time = setLastSyncedToSameTimestamp(mainDatabase, remoteDatabase)
+
+            val merger = makeDatabaseMerger(remoteDatabase = remoteDatabase, remoteName = "Goomba")
+            val result = merger.performMerge()
+
+            verifyLog(CODE_REVERT_TO_PUSH)
+            result shouldBe mainDatabase
+
+            val data = SyncAuditEntity.getLastSyncData(result)!!
+            data.lastSynced.shouldBeAfter(time)
+        }
+    }
+
     @Test
     fun `Should insert into SyncAudit when performing the merge`() {
         usingInMemoryDatabase(withSchema = true) { remoteDatabase ->

@@ -49,6 +49,7 @@ val CODE_ACHIEVEMENT_CONVERSION_STARTED = LoggingCode("achievementConversionStar
 val CODE_ACHIEVEMENT_CONVERSION_FINISHED = LoggingCode("achievementConversionFinished")
 val CODE_SWITCHING_FILES = LoggingCode("switchingFiles")
 val CODE_REVERT_TO_PULL = LoggingCode("revertToPull")
+val CODE_REVERT_TO_PUSH = LoggingCode("revertToPush")
 val CODE_SWITCHED_SCREEN = LoggingCode("switchedScreen")
 val CODE_GAME_LAUNCHED = LoggingCode("gameLaunched")
 val CODE_MATCH_LAUNCHED = LoggingCode("matchLaunched")

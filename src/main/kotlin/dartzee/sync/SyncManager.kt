@@ -131,12 +131,17 @@ class SyncManager(private val dbStore: IRemoteDatabaseStore) {
 
         dbStore.pushDatabase(remoteName, resultingDatabase, fetchResult.lastModified)
 
-        SyncProgressDialog.progressToStage(SyncStage.OVERWRITE_LOCAL)
+        var successfulSwap = true
+        if (resultingDatabase != mainDatabase) {
+            SyncProgressDialog.progressToStage(SyncStage.OVERWRITE_LOCAL)
+            successfulSwap = DartsDatabaseUtil.swapInDatabase(resultingDatabase)
+        } else {
+            fetchResult.database.shutDown()
+        }
 
-        val success = DartsDatabaseUtil.swapInDatabase(resultingDatabase)
         SyncProgressDialog.dispose()
 
-        if (!success) {
+        if (!successfulSwap) {
             loggingConsole.dumpLogs()
             return null
         }
