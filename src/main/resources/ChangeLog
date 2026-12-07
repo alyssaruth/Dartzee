@@ -3,7 +3,7 @@
 = Update Sync to skip merge if no other device has uploaded since last time
 = Fix Christmas performance issues
 = Fix a bug where computer opponents stopped throwing with Christmas theme
-= 94% test coverage (X / Y lines covered by 2597 tests)
+= 93.9% test coverage (15441 / 16441 lines covered by 2597 tests)
 
 --------- v8.1.0 ---------
 
