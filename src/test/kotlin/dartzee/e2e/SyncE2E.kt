@@ -100,6 +100,40 @@ class SyncE2E : AbstractE2ETest() {
     }
 
     @Test
+    fun `Syncing when no other device synced since last time reverts to a push`() {
+        val (winner, loser) = createPlayers()
+
+        val gameId = runGame(winner, loser)
+        val losingPtScore = retrieveParticipant(gameId, loser.rowId).finalScore
+
+        val mainScreen = ScreenCache.mainScreen
+        ScreenCache.switch<SyncManagementScreen>()
+        mainScreen.isVisible = true
+
+        val remoteName = UUID.randomUUID().toString()
+        performPush(mainScreen, remoteName)
+
+        val secondGameId = runGame(winner, loser)
+
+        val achievementLastUpdate =
+            AchievementEntity().retrieveEntities("").map { it.dtLastUpdate }.max()
+
+        mainScreen.clickChild<JButton>(text = "Perform Sync")
+        waitForInfoDialog(
+            "Sync completed successfully!\nGames pushed: 1\nGames pulled: 0",
+            timeout = 10000,
+        )
+
+        GameEntity().retrieveForId(gameId)!!.localId shouldBe 1
+        GameEntity().retrieveForId(secondGameId)!!.localId shouldBe 2
+        retrieveParticipant(gameId, loser.rowId).finalScore shouldBe losingPtScore
+
+        val newAchievementLastUpdate =
+            AchievementEntity().retrieveEntities("").map { it.dtLastUpdate }.max()
+        newAchievementLastUpdate shouldBe achievementLastUpdate
+    }
+
+    @Test
     fun `Syncing deleted data`() {
         val (winner, loser) = createPlayers()
 

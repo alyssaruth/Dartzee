@@ -11,6 +11,7 @@ import dartzee.helper.TEST_DB_DIRECTORY
 import dartzee.helper.getCountFromTable
 import dartzee.helper.insertGame
 import dartzee.helper.insertPlayer
+import dartzee.helper.setLastSyncedToSameTimestamp
 import dartzee.helper.shouldUpdateSyncScreen
 import dartzee.helper.syncDirectoryShouldNotExist
 import dartzee.helper.usingInMemoryDatabase
@@ -27,6 +28,7 @@ import dartzee.utils.InjectedThings.mainDatabase
 import io.github.alyssaruth.swingtest.waitForAssertion
 import io.github.alyssaruth.swingtest.waitForErrorDialog
 import io.github.alyssaruth.swingtest.waitForInfoDialog
+import io.kotest.matchers.date.shouldBeAfter
 import io.kotest.matchers.file.shouldExist
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
@@ -278,6 +280,35 @@ class SyncManagerTest : AbstractTest() {
 
                 syncDirectoryShouldNotExist()
                 databasesSwapped() shouldBe true
+            }
+
+            t!!.join()
+        }
+    }
+
+    @Test
+    fun `Should revert to a push and skip swapping in if last sync date is the same for both remote and local`() {
+        usingDbWithTestFile { remoteDb ->
+            insertGame(database = mainDatabase)
+            insertGame(database = remoteDb)
+
+            val time = setLastSyncedToSameTimestamp(mainDatabase, remoteDb)
+
+            val store = InMemoryRemoteDatabaseStore(REMOTE_NAME to remoteDb)
+            var t: Thread? = null
+            runAsync { t = SyncManager(store).doSync(REMOTE_NAME) }
+
+            val summary = "\nGames pushed: 1\nGames pulled: 0"
+            val expectedInfoText = "Sync completed successfully!$summary"
+            waitForInfoDialog(expectedInfoText)
+
+            waitForAssertion {
+                val resultingRemote = store.fetchDatabase(REMOTE_NAME).database
+                getCountFromTable("Game", resultingRemote) shouldBe 1
+                SyncAuditEntity.getLastSyncData(resultingRemote)!!.lastSynced.shouldBeAfter(time)
+
+                syncDirectoryShouldNotExist()
+                databasesSwapped() shouldBe false
             }
 
             t!!.join()
